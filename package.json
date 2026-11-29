@@ -10,7 +10,7 @@
     "dev": "concurrently -k -n servidor,web -c magenta,cyan \"npm:dev:servidor\" \"npm:dev:web\"",
     "dev:servidor": "tsx watch --clear-screen=false servidor/src/principal.ts --dev",
     "dev:web": "vite",
-    "build": "vite build",
+    "build": "npm run pwa:preparar && vite build",
     "start": "tsx servidor/src/principal.ts --produccion",
     "mcp": "tsx servidor/src/mcp/stdio.ts",
     "importar:discord": "tsx servidor/src/importar/discord.ts",
@@ -50,8 +50,8 @@
     "ia:probar-servidor": "npm run ia:probar-tanda && npm run ia:probar-herramientas && npm run ia:probar-contexto && npm run ia:probar-direcciones && npm run ia:probar-segundo-plano && npm run ia:probar-ejecutor && npm run ia:probar-menciones-ia && npm run ia:probar-rutas",
     "menciones:levantar": "node scripts/levantar-menciones.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "postinstall": "vite build --logLevel error || echo \"(la web se compila con npm run build)\"",
-    "build:vercel": "vite build && node scripts/vercel.mjs",
+    "postinstall": "npm run pwa:preparar && (vite build --logLevel error || echo \"(la web se compila con npm run build)\")",
+    "build:vercel": "npm run pwa:preparar && vite build && node scripts/vercel.mjs",
     "pwa:iconos": "node scripts/iconos-pwa.mjs",
     "pwa:verificar": "node scripts/iconos-pwa.mjs --verificar",
     "pwa:revisar": "node scripts/revisar-pwa.mjs",
@@ -62,7 +62,8 @@
     "diseno:ver": "node scripts/diseno/ver.mjs",
     "diseno:capturas": "node scripts/diseno/capturas.mjs",
     "ia:probar-produccion": "tsx servidor/src/ia/produccion.prueba.ts",
-    "ia:probar-proveedores": "tsx --test servidor/src/ia/proveedores/precios.prueba.ts servidor/src/ia/proveedores/contratos.prueba.ts servidor/src/ia/proveedores/anthropic.prueba.ts servidor/src/ia/proveedores/falso.prueba.ts servidor/src/ia/proveedores/contratos-b2.prueba.ts"
+    "ia:probar-proveedores": "tsx --test servidor/src/ia/proveedores/precios.prueba.ts servidor/src/ia/proveedores/contratos.prueba.ts servidor/src/ia/proveedores/anthropic.prueba.ts servidor/src/ia/proveedores/falso.prueba.ts servidor/src/ia/proveedores/contratos-b2.prueba.ts",
+    "pwa:preparar": "npm run pwa:iconos && npm run pwa:verificar"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
