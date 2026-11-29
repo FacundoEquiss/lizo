@@ -116,7 +116,7 @@ async function generar() {
   // Enmascarable: fondo a sangre y el dibujo dentro del círculo seguro del 80 % (el glifo al 62 %, como fija el plan de
   // escritorio; sin glifo, el ícono entero al 72 % sobre su propio color de fondo).
   for (const t of [192, 512]) {
-    const capa = marca.glifo ? pintado(marca.glifo, tokens.claro.fondo) : marca.svg
+    const capa = marca.glifo ? pintado(marca.glifo, '#ffffff') : marca.svg
     archivos.set(`icono-maskable-${t}.png`, await sobreFondo(t, t, fondo, capa, t * (marca.glifo ? 0.62 : 0.72)))
   }
   if (marca.glifo) archivos.set('icono-mono-512.png', await sobreFondo(512, 512, { r: 0, g: 0, b: 0, alpha: 0 }, pintado(marca.glifo, '#ffffff'), 512 * 0.62))
@@ -152,7 +152,7 @@ async function generar() {
     background_color: tokens.claro.fondo,
     theme_color: tokens.claro.fondo,
     icons: base.icons.filter((i) => archivos.has(path.basename(i.src))),
-    screenshots: base.screenshots.filter((s) => existsSync(path.join(PUBLICO, s.src))),
+    ...(base.screenshots ? { screenshots: base.screenshots.filter((s) => existsSync(path.join(PUBLICO, s.src))) } : {}),
   }
   const textoManifest = JSON.stringify(manifest, null, 2) + '\n'
 
